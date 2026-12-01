@@ -133,13 +133,16 @@ def collect_multitraj_dataset(robot, mode='aggressive', dt=0.01):
     all_states, all_inputs, all_res = [], [], []
 
     # 3 aggressive trajectories with slightly different frequencies & amplitudes
+    # A should be the same for 2 components
     configs = [
-        {'w': 4.0, 'A': np.array([1.0, 1.0])},
-        {'w': 4.5, 'A': np.array([1.2, 1.2])},
-        {'w': 5.0, 'A': np.array([1.1, 0.9])},
-        {'w': 1.0, 'A': np.array([0.5, 0.5])},
-        {'w': 1.2, 'A': np.array([0.55, 0.45])},
-        {'w': 0.9, 'A': np.array([0.45, 0.55])}
+        # Fast
+        {'w': 4.25, 'A': np.array([1.3, 1.3])},
+        {'w': 4.0, 'A': np.array([1.7, 1.7])},
+        {'w': 5.0, 'A': np.array([1.0, 1.0])},
+        # Slow
+        {'w': 1.2, 'A': np.array([0.4, 0.4])},
+        {'w': 1.1, 'A': np.array([0.55, 0.55])},
+        {'w': 0.8, 'A': np.array([0.6, 0.6])}
     ]
     configs = configs[:3] if mode == 'aggressive' else configs[3:]
     # configs = [

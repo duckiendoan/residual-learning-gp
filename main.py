@@ -12,10 +12,10 @@ def interpolation_exp(mode='aggressive'):
 
     print("=== Step 1: Generating Datasets ===")
 
-    X_tr_s, U_tr, Y_tr = collect_multitraj_dataset(robot, dt=dt)
+    X_tr_s, U_tr, Y_tr = collect_multitraj_dataset(robot, mode=mode, dt=dt)
 
     # 2. Test data: aggressive high-speed trajectory
-    X_test_state, U_test, Y_test_res, t_test = generate_controlled_trajectory_new(robot, duration=4.0, dt=dt, regime='aggressive')
+    X_test_state, U_test, Y_test_res, t_test = generate_controlled_trajectory_new(robot, duration=4.0, dt=dt, regime=mode)
 
     print("\n=== Step 2: Training 3 GP Residual Models ===")
     models = {
